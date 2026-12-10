@@ -64,8 +64,9 @@ nav .btn{height:46px;padding:0 20px;font-size:15px}
 @keyframes tw{50%{opacity:.1}}
 .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
 .hero-grid>div{min-width:0}
-.hero h1{font-size:clamp(38px,5.1vw,76px);font-weight:800;letter-spacing:-.04em;line-height:.98;margin:22px 0 22px}
-.rot{display:inline-grid;vertical-align:bottom;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.hero-grid>div:first-child{container-type:inline-size}
+.hero h1{font-size:clamp(24px,8.7cqw,76px);font-weight:800;letter-spacing:-.04em;line-height:1.02;margin:22px 0 22px;white-space:nowrap}
+.rot{display:inline-grid;justify-items:start;vertical-align:bottom;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em;transition:width .45s cubic-bezier(.7,0,.2,1)}
 .rot span{grid-area:1/1;opacity:0;transform:translateY(105%);transition:opacity .35s,transform .55s cubic-bezier(.7,0,.2,1);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .rot span.on{opacity:1;transform:none;transition-delay:.12s}
 .rot span.out{opacity:0;transform:translateY(-105%);transition-delay:0s}
@@ -325,7 +326,7 @@ footer .fl{display:flex;gap:22px;flex-wrap:wrap}
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow"><i></i>Для поездок и жизни за границей</span>
-      <h1>Одна карта Visa<br><span class="grad">для покупок в </span><span class="rot" id="rot"><span class="on">поездках</span><span>сервисах</span><span>отелях</span><span>магазинах</span><span>кафе</span><span>такси</span></span></h1>
+      <h1>Одна карта Visa<br><span class="grad">для покупок<br>в </span><span class="rot" id="rot"><span class="on">поездках</span><span>сервисах</span><span>отелях</span><span>магазинах</span><span>кафе</span><span>такси</span></span></h1>
       <p class="lead">Международная карта PGON живёт прямо в Telegram. Бронируй жильё и билеты, оплачивай подписки и покупки онлайн, а в магазине плати телефоном через Apple Pay и Google Pay</p>
       <div class="cta-row">
         <a class="btn btn-main" href="https://t.me/pgon?start=ref_xs7o1dyr_1" target="_blank" rel="noopener">Выпустить карту за $8 <span class="arr">→</span></a>
@@ -451,7 +452,9 @@ const st=document.getElementById('stars');
 for(let i=0;i<60;i++){const s=document.createElement('span');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*60+'%';s.style.animationDelay=(-Math.random()*4)+'s';s.style.opacity=(.15+Math.random()*.6).toFixed(2);st.appendChild(s)}
 // сменяющаяся валюта в заголовке
 const words=[...document.querySelectorAll('#rot span')];let w=0;
-if(!reduce)setInterval(()=>{const a=words[w];a.classList.remove('on');a.classList.add('out');w=(w+1)%words.length;const b=words[w];b.classList.remove('out');b.classList.add('on');setTimeout(()=>a.classList.remove('out'),600)},1800);
+const rot=document.getElementById('rot');const fitRot=()=>{rot.style.width=Math.ceil(words[w].getBoundingClientRect().width)+'px'};
+fitRot();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitRot);addEventListener('resize',fitRot);
+if(!reduce)setInterval(()=>{const a=words[w];a.classList.remove('on');a.classList.add('out');w=(w+1)%words.length;const b=words[w];fitRot();b.classList.remove('out');b.classList.add('on');setTimeout(()=>a.classList.remove('out'),600)},1800);
 // всплывающие оплаты вокруг карты
 const toasts=[...document.querySelectorAll('#toasts .toast')];let t=0;
 toasts[0].classList.add('on');
